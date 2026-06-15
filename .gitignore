@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Node (gelecekte eklenirse)
+node_modules/

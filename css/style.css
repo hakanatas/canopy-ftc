@@ -1,0 +1,281 @@
+/* =====================================================================
+   CANOPY — Stil
+   ===================================================================== */
+:root{
+  --ink:#1d2417;
+  --paper:#f4f7ee;
+  --gold:#f4c430;
+  --leaf:#2e7d32;
+  --leaf-light:#7cb342;
+  --shadow:0 18px 40px rgba(0,0,0,.35);
+  --hud-bg:rgba(12,22,12,.55);
+  --hud-border:rgba(255,255,255,.18);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth; overflow-x:hidden;}
+body{
+  font-family:"Nunito","Trebuchet MS",-apple-system,system-ui,sans-serif;
+  color:var(--paper);
+  background:#0d0a06;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  position:relative;
+  width:100%;
+}
+#scene{max-width:100%;}
+h1,h2,h3,.display{font-family:"Fraunces","Georgia",serif;}
+
+/* ---------- Sabit gökyüzü / arka plan ---------- */
+#sky{
+  position:fixed; inset:0; z-index:-3;
+  background:linear-gradient(180deg,#8fd3f0 0%,#cde9b8 100%);
+  transition:background .15s linear;
+}
+/* katmana göre değişen sis */
+#haze{
+  position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:radial-gradient(120% 60% at 50% 0%, rgba(255,255,255,.35), transparent 60%);
+  opacity:.6;
+}
+
+/* ---------- Sabit efekt katmanı (ışık, motes) ---------- */
+#fx{position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden;}
+.ray{
+  position:absolute; top:-20%; width:14vw; height:150%;
+  background:linear-gradient(180deg, rgba(255,255,240,.45), rgba(255,255,240,0));
+  filter:blur(6px); transform:skewX(-12deg); transform-origin:top center;
+  animation:rayShimmer 7s ease-in-out infinite;
+}
+@keyframes rayShimmer{0%,100%{opacity:.25}50%{opacity:.6}}
+.mote{position:absolute; border-radius:50%; background:rgba(255,255,255,.7); filter:blur(.4px);}
+@keyframes moteFloat{
+  0%{transform:translate(0,0)}
+  33%{transform:translate(14px,-22px)}
+  66%{transform:translate(-12px,-40px)}
+  100%{transform:translate(0,0)}
+}
+
+/* ---------- HUD ---------- */
+.hud{position:fixed; z-index:30; display:flex; gap:8px; align-items:center;}
+.hud-top-right{top:16px; right:16px;}
+.pill{
+  background:var(--hud-bg); border:1px solid var(--hud-border);
+  color:#fff; border-radius:999px; padding:8px 14px; font-weight:700;
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  display:flex; align-items:center; gap:8px; font-size:14px; cursor:pointer;
+  user-select:none; transition:transform .15s, background .2s;
+}
+.pill:hover{transform:translateY(-2px); background:rgba(20,40,20,.7);}
+.pill.active{background:rgba(244,196,48,.22); border-color:rgba(244,196,48,.6); color:#fff;}
+.pill .ico{font-size:16px; line-height:1;}
+#counter{cursor:default}
+#counter .num{color:var(--gold); font-size:18px; min-width:1.4em; text-align:right; display:inline-block; transition:transform .25s;}
+#counter.bump .num{transform:scale(1.5);}
+.lang-btn[data-active="false"]{opacity:.45;}
+.lang-sep{opacity:.4}
+
+/* ---------- Yükseklik cetveli (sol) ---------- */
+#ruler{
+  position:fixed; left:16px; top:50%; transform:translateY(-50%); z-index:30;
+  display:flex; flex-direction:column; align-items:flex-start; gap:6px;
+  pointer-events:none; transition:opacity .4s ease;
+}
+#ruler .meters{
+  font-family:"Fraunces",serif; font-weight:600; font-size:40px; line-height:1;
+  color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.45);
+}
+#ruler .meters small{font-size:18px; opacity:.8; margin-left:2px;}
+#ruler .layer-name{
+  font-weight:800; letter-spacing:.5px; font-size:13px; text-transform:uppercase;
+  background:var(--hud-bg); border:1px solid var(--hud-border); border-radius:999px;
+  padding:5px 12px; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+}
+#ruler .track{width:4px; height:34vh; background:rgba(255,255,255,.18); border-radius:4px; position:relative; margin-top:6px; margin-left:6px;}
+#ruler .progress{position:absolute; left:0; top:0; width:100%; border-radius:4px; background:linear-gradient(180deg,var(--gold),var(--leaf-light)); height:0;}
+
+/* ---------- Giriş ekranı ---------- */
+.intro{
+  height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; position:relative; padding:24px;
+}
+.intro .kicker{letter-spacing:6px; font-weight:800; font-size:13px; opacity:.85; text-transform:uppercase; margin-bottom:14px;
+  background:var(--hud-bg); padding:6px 16px; border-radius:999px; border:1px solid var(--hud-border);}
+.intro h1{font-size:clamp(56px,13vw,150px); line-height:.92; letter-spacing:-2px; text-shadow:0 6px 30px rgba(0,0,0,.3);}
+.intro h1 .em{color:var(--gold); font-style:italic;}
+.intro .sub{max-width:620px; font-size:clamp(16px,2.4vw,20px); margin-top:18px; line-height:1.5; opacity:.95; font-weight:600; color:#22331a;}
+.scroll-hint{margin-top:40px; font-weight:800; font-size:14px; letter-spacing:1px; color:#23331a; display:flex; flex-direction:column; align-items:center; gap:6px;}
+.scroll-hint .arrow{font-size:26px; animation:bob 1.6s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+
+/* ---------- Sahne ---------- */
+#scene{position:relative; height:1100vh;}
+
+/* dekoratif yapraklar */
+.frond{position:absolute; will-change:transform; opacity:.92; transform:translate(-50%,-50%);}
+.frond-inner{width:100%; transform-origin:center top;}
+.frond svg{display:block; width:100%; height:auto;}
+.drift{animation:sway 6s ease-in-out infinite;}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+
+/* uçuşan kelebekler / yapraklar */
+.flyer{position:absolute; width:46px; will-change:transform;}
+@keyframes flutter{
+  0%{transform:translate(0,0) rotate(-6deg)}
+  25%{transform:translate(40px,-26px) rotate(8deg)}
+  50%{transform:translate(90px,10px) rotate(-4deg)}
+  75%{transform:translate(40px,40px) rotate(10deg)}
+  100%{transform:translate(0,0) rotate(-6deg)}
+}
+
+/* ---------- Canlılar ---------- */
+.creature{
+  position:absolute; transform:translate(-50%,-50%); cursor:pointer;
+  filter:drop-shadow(0 12px 16px rgba(0,0,0,.3));
+  transition:transform .35s cubic-bezier(.2,.8,.3,1.2), opacity .6s;
+  opacity:0; will-change:transform,opacity;
+}
+.creature.seen{opacity:1;}
+.creature:hover{transform:translate(-50%,-50%) scale(1.08);}
+.creature svg{display:block; width:100%; height:auto; pointer-events:none;}
+/* fotoğraf madalyonu */
+.medallion{
+  width:100%; aspect-ratio:1; border-radius:50%; overflow:hidden;
+  border:3px solid rgba(255,255,255,.88);
+  box-shadow:0 12px 26px rgba(0,0,0,.4), inset 0 0 0 1px rgba(0,0,0,.06);
+  background:#cfd8c2; pointer-events:none;
+}
+.medallion img{width:100%; height:100%; object-fit:cover; display:block;}
+.creature.photo{filter:none;}
+.creature.photo:hover .medallion{border-color:var(--gold);}
+.creature .tag{
+  position:absolute; left:50%; bottom:-30px; transform:translateX(-50%);
+  white-space:nowrap; font-weight:800; font-size:12px; letter-spacing:.3px;
+  background:var(--hud-bg); border:1px solid var(--hud-border); color:#fff;
+  padding:3px 10px; border-radius:999px; opacity:0; transition:opacity .25s, transform .25s;
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); pointer-events:none;
+}
+.creature:hover .tag, .creature.seen .tag{opacity:1;}
+.creature .pulse{
+  position:absolute; inset:-6%; border-radius:50%;
+  border:2px solid var(--gold); opacity:0; pointer-events:none;
+}
+.creature.justfound .pulse{animation:foundPulse .9s ease-out;}
+@keyframes foundPulse{0%{opacity:.9; transform:scale(.6)}100%{opacity:0; transform:scale(1.4)}}
+
+.size-sm{width:clamp(70px,9vw,120px);}
+.size-md{width:clamp(110px,14vw,180px);}
+.size-lg{width:clamp(160px,22vw,280px);}
+.size-xl{width:clamp(190px,26vw,330px);}
+
+/* ---------- Bilgi kartı (modal) ---------- */
+#modal{
+  position:fixed; inset:0; z-index:50; display:none;
+  align-items:center; justify-content:center; padding:20px;
+  background:rgba(8,14,8,.55); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+}
+#modal.open{display:flex; animation:fade .25s ease;}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.card{
+  width:min(560px,100%); background:linear-gradient(160deg,#fbfdf6,#eef3e3);
+  color:var(--ink); border-radius:24px; box-shadow:var(--shadow); overflow:hidden;
+  transform:translateY(12px); animation:rise .3s cubic-bezier(.2,.8,.3,1.1) forwards;
+  max-height:90vh; display:flex; flex-direction:column;
+}
+@keyframes rise{to{transform:translateY(0)}}
+.card-hero{
+  position:relative; display:flex; align-items:center; justify-content:center;
+  padding:0; height:230px; overflow:hidden;
+  background:radial-gradient(120% 120% at 50% 0%, #dff0cf, #bcd9a3);
+}
+#card-hero-svg{width:100%; height:100%; display:flex; align-items:center; justify-content:center;}
+#card-hero-svg img{width:100%; height:100%; object-fit:cover; display:block;}
+.card-hero svg{width:min(58%,200px); height:auto; filter:drop-shadow(0 10px 14px rgba(0,0,0,.18));}
+.card-close{
+  position:absolute; top:14px; right:14px; width:36px; height:36px; border-radius:50%;
+  border:none; background:rgba(0,0,0,.12); color:var(--ink); font-size:20px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; transition:background .2s;
+}
+.card-close:hover{background:rgba(0,0,0,.25)}
+.badge{
+  position:absolute; top:16px; left:16px; font-weight:800; font-size:12px; color:#fff;
+  padding:5px 11px; border-radius:999px; letter-spacing:.3px;
+}
+.card-body{padding:22px 26px 26px; overflow-y:auto;}
+.card-body .cname{font-size:26px; line-height:1.1;}
+.card-body .sci{font-style:italic; opacity:.65; font-weight:600; margin-top:2px; font-size:14px;}
+.card-body .layer-chip{
+  display:inline-block; margin-top:12px; font-weight:800; font-size:12px; text-transform:uppercase;
+  letter-spacing:.6px; color:var(--leaf); background:rgba(46,125,50,.12);
+  padding:5px 12px; border-radius:999px;
+}
+.card-body .fact{margin-top:16px; font-size:16px; line-height:1.55; font-weight:600;}
+.card-body .role{
+  margin-top:16px; font-size:14px; line-height:1.5; padding:12px 14px;
+  background:rgba(46,125,50,.08); border-left:4px solid var(--leaf-light); border-radius:8px;
+}
+.card-body .role b{color:var(--leaf)}
+.credit-line{
+  display:block; margin-top:16px; font-size:12px; opacity:.6; color:var(--ink);
+  text-decoration:none; font-weight:600;
+}
+.credit-line:hover{opacity:.9; text-decoration:underline;}
+.credit-line:empty{display:none;}
+
+/* ---------- Çıkış / özet ---------- */
+.outro{
+  min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:60px 24px; position:relative; gap:6px;
+  background:linear-gradient(180deg,#0d0a06,#120f0a);
+}
+.outro .leaf-ico{font-size:40px;}
+.outro h2{font-size:clamp(32px,6vw,60px); line-height:1; margin-top:8px;}
+.outro .big-num{color:var(--gold);}
+.outro .ototo{max-width:640px; font-size:clamp(15px,2.2vw,18px); line-height:1.6; margin-top:16px; opacity:.92; font-weight:600;}
+.facts-grid{display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-top:28px; max-width:760px;}
+.fact-box{
+  flex:1 1 200px; max-width:230px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12);
+  border-radius:16px; padding:18px;
+}
+.fact-box .fn{font-family:"Fraunces",serif; font-size:30px; color:var(--gold); line-height:1;}
+.fact-box .fl{font-size:13px; line-height:1.4; margin-top:8px; opacity:.85; font-weight:600;}
+.btn{
+  margin-top:34px; display:inline-flex; align-items:center; gap:8px; cursor:pointer;
+  background:var(--gold); color:#3a2c00; font-weight:800; border:none; border-radius:999px;
+  padding:14px 26px; font-size:16px; transition:transform .15s, box-shadow .2s; box-shadow:0 8px 20px rgba(244,196,48,.3);
+}
+.btn:hover{transform:translateY(-2px); box-shadow:0 12px 26px rgba(244,196,48,.45);}
+.img-credits{margin-top:30px; max-width:680px; width:100%; text-align:left;}
+.img-credits summary{
+  cursor:pointer; text-align:center; font-size:13px; font-weight:700; opacity:.7;
+  list-style:none; padding:8px; letter-spacing:.3px;
+}
+.img-credits summary::-webkit-details-marker{display:none;}
+.img-credits summary:hover{opacity:1;}
+.img-credits[open] summary{opacity:.9; margin-bottom:6px;}
+#credits-list{font-size:11.5px; line-height:1.6; opacity:.6; columns:2; column-gap:26px;}
+#credits-list .ci{break-inside:avoid; margin-bottom:4px;}
+#credits-list a{color:var(--gold); text-decoration:none;}
+#credits-list a:hover{text-decoration:underline;}
+#credits-list .ci b{font-weight:700; opacity:.95;}
+.credits{margin-top:24px; font-size:12px; opacity:.5;}
+.credits a{color:inherit;}
+@media(max-width:640px){ #credits-list{columns:1;} }
+
+/* ---------- Responsive ---------- */
+@media(max-width:640px){
+  #ruler{left:10px;}
+  #ruler .meters{font-size:28px;}
+  #ruler .meters small{font-size:14px;}
+  #ruler .layer-name{font-size:11px; padding:4px 9px;}
+  #ruler .track{height:24vh;}
+  .hud-top-right{top:10px; right:8px; left:8px; gap:6px; justify-content:flex-end;}
+  .pill{padding:7px 10px; font-size:12px; gap:5px;}
+  .clbl, .slbl{display:none;}            /* mobilde sadece ikon + sayı */
+  #counter .num{font-size:15px;}
+  .intro h1{letter-spacing:-1px;}
+  .creature .tag{font-size:10px; bottom:-26px;}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none !important; transition:none !important;}
+}

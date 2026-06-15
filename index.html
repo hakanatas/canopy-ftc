@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Canopy — Bir Biyoçeşitlilik Yolculuğu</title>
+  <meta name="description" content="Tropik yağmur ormanının beş katmanında, gökyüzünden toprağın altına uzanan etkileşimli bir biyoçeşitlilik keşfi. FIRST Tech Challenge · Canopy." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Arka plan & efektler -->
+  <div id="sky"></div>
+  <div id="haze"></div>
+  <div id="fx">
+    <div id="rays"></div>
+    <div id="motes"></div>
+  </div>
+
+  <!-- HUD -->
+  <div class="hud hud-top-right">
+    <div id="counter" class="pill"></div>
+    <button id="sound-btn" class="pill" title="Ses / Sound">
+      <span class="ico">🔈</span><span class="slbl" data-i18n="sound_lbl">Ses</span>
+    </button>
+    <div class="pill">
+      <span id="lang-tr" class="lang-btn" data-active="true" style="cursor:pointer">TR</span>
+      <span class="lang-sep">·</span>
+      <span id="lang-en" class="lang-btn" data-active="false" style="cursor:pointer">EN</span>
+    </div>
+  </div>
+
+  <!-- Yükseklik cetveli -->
+  <div id="ruler">
+    <div class="meters"><span id="meters-val">66</span><small>m</small></div>
+    <div id="layer-name" class="layer-name">Tepe Katmanı</div>
+    <div class="track"><div id="progress" class="progress"></div></div>
+  </div>
+
+  <!-- Giriş -->
+  <header class="intro">
+    <div class="kicker" data-i18n="kicker">FIRST TECH CHALLENGE · CANOPY</div>
+    <h1>CAN<span class="em">O</span>PY</h1>
+    <p class="sub" data-i18n="intro_sub"></p>
+    <div id="scroll-cta" class="scroll-hint" style="cursor:pointer">
+      <span data-i18n="scroll_hint">AŞAĞI KAYDIR</span>
+      <span class="arrow">↓</span>
+    </div>
+  </header>
+
+  <!-- Sahne (canlılar JS ile eklenir) -->
+  <main id="scene"></main>
+
+  <!-- Çıkış / özet -->
+  <footer class="outro">
+    <div class="leaf-ico">🌳</div>
+    <div id="outro-pre" style="letter-spacing:4px;font-weight:800;font-size:13px;opacity:.7;text-transform:uppercase"></div>
+    <h2 id="outro-h2"></h2>
+    <p id="outro-sub" class="ototo"></p>
+    <div class="facts-grid">
+      <div class="fact-box"><div id="box1-val" class="fn">%6</div><div id="box1-lbl" class="fl"></div></div>
+      <div class="fact-box"><div class="fn">&gt;50%</div><div id="box2-lbl" class="fl"></div></div>
+      <div class="fact-box"><div class="fn">5</div><div id="box3-lbl" class="fl"></div></div>
+    </div>
+    <button id="replay-btn" class="btn">↑</button>
+    <details class="img-credits">
+      <summary id="credits-title">Görsel kaynakları</summary>
+      <div id="credits-list"></div>
+    </details>
+    <div id="credits" class="credits"></div>
+  </footer>
+
+  <!-- Bilgi kartı -->
+  <div id="modal">
+    <div class="card" role="dialog" aria-modal="true">
+      <div class="card-hero">
+        <span id="card-badge" class="badge"></span>
+        <button id="card-close" class="card-close" aria-label="Kapat">×</button>
+        <div id="card-hero-svg"></div>
+      </div>
+      <div class="card-body">
+        <div id="card-name" class="cname"></div>
+        <div id="card-sci" class="sci"></div>
+        <span id="card-layer" class="layer-chip"></span>
+        <p id="card-fact" class="fact"></p>
+        <div id="card-role" class="role"></div>
+        <a id="card-credit" class="credit-line" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/species.js"></script>
+  <script src="js/media.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
